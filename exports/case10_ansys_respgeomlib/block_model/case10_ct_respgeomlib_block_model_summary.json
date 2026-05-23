@@ -1,0 +1,210 @@
+{
+  "case_id": "10",
+  "note": "CT-derived RespGeomLib-style semantic block representation. AeroPath case 10 proximal airways.",
+  "graph_node_count": 8,
+  "graph_edge_count": 7,
+  "num_roots": 1,
+  "num_outlets": 4,
+  "num_branch_nodes": 3,
+  "shared_ports_count": 14,
+  "num_blocks": 10,
+  "block_type_histogram": {
+    "curved_pipe": 7,
+    "Y2": 3
+  },
+  "root_block_id": null,
+  "blocks": [
+    {
+      "block_id": "block_curved_pipe_CE0000_0",
+      "block_type": "curved_pipe",
+      "source_edges": [
+        "CE0000"
+      ],
+      "source_node": null,
+      "input_ports": [
+        "port_junction_N0127_child_CE0000"
+      ],
+      "output_ports": [
+        "port_outlet_N0113_CE0000"
+      ],
+      "centerline_length_mm": 10.454,
+      "n_centerline_points": 64,
+      "radius_start_mm": 4.41,
+      "radius_end_mm": 3.731
+    },
+    {
+      "block_id": "block_curved_pipe_CE0001_0",
+      "block_type": "curved_pipe",
+      "source_edges": [
+        "CE0001"
+      ],
+      "source_node": null,
+      "input_ports": [
+        "port_junction_N0127_child_CE0001"
+      ],
+      "output_ports": [
+        "port_outlet_N0129_CE0001"
+      ],
+      "centerline_length_mm": 14.1,
+      "n_centerline_points": 64,
+      "radius_start_mm": 5.0,
+      "radius_end_mm": 4.619
+    },
+    {
+      "block_id": "block_curved_pipe_CE0002_0",
+      "block_type": "curved_pipe",
+      "source_edges": [
+        "CE0002"
+      ],
+      "source_node": null,
+      "input_ports": [
+        "port_junction_N0138_child_CE0002"
+      ],
+      "output_ports": [
+        "port_outlet_N0101_CE0002"
+      ],
+      "centerline_length_mm": 16.516,
+      "n_centerline_points": 64,
+      "radius_start_mm": 4.816,
+      "radius_end_mm": 5.52
+    },
+    {
+      "block_id": "block_curved_pipe_CE0003_0",
+      "block_type": "curved_pipe",
+      "source_edges": [
+        "CE0003"
+      ],
+      "source_node": null,
+      "input_ports": [
+        "port_junction_N0138_child_CE0003"
+      ],
+      "output_ports": [
+        "port_outlet_N0150_CE0003"
+      ],
+      "centerline_length_mm": 18.029,
+      "n_centerline_points": 64,
+      "radius_start_mm": 3.821,
+      "radius_end_mm": 3.763
+    },
+    {
+      "block_id": "block_curved_pipe_CE0004_0",
+      "block_type": "curved_pipe",
+      "source_edges": [
+        "CE0004"
+      ],
+      "source_node": null,
+      "input_ports": [
+        "port_junction_N0165_child_CE0004"
+      ],
+      "output_ports": [
+        "port_junction_N0127_parent_CE0004"
+      ],
+      "centerline_length_mm": 49.916,
+      "n_centerline_points": 64,
+      "radius_start_mm": 5.044,
+      "radius_end_mm": 5.246
+    },
+    {
+      "block_id": "block_curved_pipe_CE0005_0",
+      "block_type": "curved_pipe",
+      "source_edges": [
+        "CE0005"
+      ],
+      "source_node": null,
+      "input_ports": [
+        "port_junction_N0165_child_CE0005"
+      ],
+      "output_ports": [
+        "port_junction_N0138_parent_CE0005"
+      ],
+      "centerline_length_mm": 12.731,
+      "n_centerline_points": 64,
+      "radius_start_mm": 5.771,
+      "radius_end_mm": 4.611
+    },
+    {
+      "block_id": "block_curved_pipe_CE0006_0",
+      "block_type": "curved_pipe",
+      "source_edges": [
+        "CE0006"
+      ],
+      "source_node": null,
+      "input_ports": [
+        "port_inlet_N0199_CE0006"
+      ],
+      "output_ports": [
+        "port_junction_N0165_parent_CE0006"
+      ],
+      "centerline_length_mm": 100.671,
+      "n_centerline_points": 64,
+      "radius_start_mm": 7.765,
+      "radius_end_mm": 8.343
+    },
+    {
+      "block_id": "block_Y2_N0127",
+      "block_type": "Y2",
+      "source_edges": [
+        "CE0004",
+        "CE0000",
+        "CE0001"
+      ],
+      "source_node": "N0127",
+      "input_ports": [
+        "port_junction_N0127_parent_CE0004"
+      ],
+      "output_ports": [
+        "port_junction_N0127_child_CE0000",
+        "port_junction_N0127_child_CE0001"
+      ],
+      "junction_center_xyz": [
+        46.132,
+        28.044,
+        -108.167
+      ]
+    },
+    {
+      "block_id": "block_Y2_N0138",
+      "block_type": "Y2",
+      "source_edges": [
+        "CE0005",
+        "CE0002",
+        "CE0003"
+      ],
+      "source_node": "N0138",
+      "input_ports": [
+        "port_junction_N0138_parent_CE0005"
+      ],
+      "output_ports": [
+        "port_junction_N0138_child_CE0002",
+        "port_junction_N0138_child_CE0003"
+      ],
+      "junction_center_xyz": [
+        -30.964,
+        27.107,
+        -99.0
+      ]
+    },
+    {
+      "block_id": "block_Y2_N0165",
+      "block_type": "Y2",
+      "source_edges": [
+        "CE0006",
+        "CE0004",
+        "CE0005"
+      ],
+      "source_node": "N0165",
+      "input_ports": [
+        "port_junction_N0165_parent_CE0006"
+      ],
+      "output_ports": [
+        "port_junction_N0165_child_CE0004",
+        "port_junction_N0165_child_CE0005"
+      ],
+      "junction_center_xyz": [
+        -6.593,
+        17.031,
+        -76.083
+      ]
+    }
+  ]
+}

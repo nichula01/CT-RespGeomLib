@@ -1,0 +1,33 @@
+{
+  "case_id": "10",
+  "mesh_points": 30170,
+  "mesh_cells": 59432,
+  "open_edges": 896,
+  "graph_nodes": 8,
+  "graph_edges": 7,
+  "graph_roots": 1,
+  "graph_outlets": 4,
+  "shared_ports": 14,
+  "num_blocks": 10,
+  "block_type_histogram": {
+    "Y2": 3,
+    "curved_pipe": 7
+  },
+  "strict_port_validation": {
+    "num_port_occurrences": 23,
+    "mean_position_error_mm": 3.8616453030440226e-17,
+    "max_position_error_mm": 8.881784197001252e-16,
+    "mean_interface_normal_dot": -0.9999999999999994,
+    "num_failures": 0,
+    "passed": true
+  },
+  "ct_mask_agreement": {
+    "inside_mask_vertex_fraction": 0.9497182631753397,
+    "mean_abs_distance_mm": 1.7796916915170495,
+    "median_abs_distance_mm": 1.59182312587551,
+    "p90_abs_distance_mm": 3.0967075622016202,
+    "p95_abs_distance_mm": 3.644605665563072,
+    "max_abs_distance_mm": 8.610600524925749
+  },
+  "strict_validation_statement": "VALIDATION PASSED: all 14 shared ports verified with num_failures=0, max position error < 1e-15 mm, mean interface dot = -1.0."
+}

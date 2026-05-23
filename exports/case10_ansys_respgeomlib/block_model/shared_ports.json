@@ -1,0 +1,541 @@
+{
+  "num_ports": 14,
+  "ports": {
+    "port_inlet_N0199_CE0006": {
+      "id": "port_inlet_N0199_CE0006",
+      "xyz": [
+        -4.249998,
+        -43.192997,
+        12.25
+      ],
+      "normal": [
+        -0.707107,
+        -0.707106,
+        -0.0
+      ],
+      "radius": 7.764888763427734,
+      "diameter": 15.529777526855469,
+      "kind": "inlet",
+      "label": "inlet:trachea_inlet",
+      "owner_node": "N0199",
+      "owner_edge": "CE0006",
+      "frame": [
+        [
+          0.707106,
+          -0.0,
+          -0.707107
+        ],
+        [
+          -0.707107,
+          0.0,
+          -0.707106
+        ],
+        [
+          0.0,
+          1.0,
+          -0.0
+        ]
+      ],
+      "meta": {}
+    },
+    "port_junction_N0127_parent_CE0004": {
+      "id": "port_junction_N0127_parent_CE0004",
+      "xyz": [
+        37.241504,
+        28.513002,
+        -105.25
+      ],
+      "normal": [
+        -0.948981,
+        0.050028,
+        0.31134
+      ],
+      "radius": 5.246041379650979,
+      "diameter": 10.492082759301958,
+      "kind": "junction_parent_cut",
+      "label": "junction-parent:junction_2children",
+      "owner_node": "N0127",
+      "owner_edge": "CE0004",
+      "frame": [
+        [
+          0.315333,
+          0.0,
+          -0.948981
+        ],
+        [
+          0.150556,
+          0.987335,
+          0.050028
+        ],
+        [
+          0.936962,
+          -0.158651,
+          0.31134
+        ]
+      ],
+      "meta": {
+        "cut_distance_from_junction": 11.21155071258545
+      }
+    },
+    "port_junction_N0127_child_CE0000": {
+      "id": "port_junction_N0127_child_CE0000",
+      "xyz": [
+        50.517761,
+        32.028004,
+        -111.382215
+      ],
+      "normal": [
+        0.650615,
+        0.590921,
+        -0.476982
+      ],
+      "radius": 4.409753396180031,
+      "diameter": 8.819506792360063,
+      "kind": "junction_child_cut",
+      "label": "junction-child:junction_2children",
+      "owner_node": "N0127",
+      "owner_edge": "CE0000",
+      "frame": [
+        [
+          0.759407,
+          0.0,
+          0.650615
+        ],
+        [
+          -0.506267,
+          -0.628097,
+          0.590921
+        ],
+        [
+          0.40865,
+          -0.778135,
+          -0.476982
+        ]
+      ],
+      "meta": {
+        "cut_distance_from_junction": 6.87292017044112
+      }
+    },
+    "port_junction_N0127_child_CE0001": {
+      "id": "port_junction_N0127_child_CE0001",
+      "xyz": [
+        52.877733,
+        22.186003,
+        -109.0
+      ],
+      "normal": [
+        0.751775,
+        -0.652847,
+        -0.092866
+      ],
+      "radius": 5.0,
+      "diameter": 10.0,
+      "kind": "junction_child_cut",
+      "label": "junction-child:junction_2children",
+      "owner_node": "N0127",
+      "owner_edge": "CE0001",
+      "frame": [
+        [
+          0.659419,
+          0.0,
+          0.751775
+        ],
+        [
+          0.744283,
+          -0.14083,
+          -0.652847
+        ],
+        [
+          0.105872,
+          0.990034,
+          -0.092866
+        ]
+      ],
+      "meta": {
+        "cut_distance_from_junction": 9.444234323203387
+      }
+    },
+    "port_junction_N0138_parent_CE0005": {
+      "id": "port_junction_N0138_parent_CE0005",
+      "xyz": [
+        -22.796267,
+        24.998003,
+        -94.477008
+      ],
+      "normal": [
+        0.853322,
+        -0.220337,
+        0.472539
+      ],
+      "radius": 4.610744104390772,
+      "diameter": 9.221488208781544,
+      "kind": "junction_parent_cut",
+      "label": "junction-parent:junction_2children",
+      "owner_node": "N0138",
+      "owner_edge": "CE0005",
+      "frame": [
+        [
+          0.521384,
+          0.0,
+          0.853322
+        ],
+        [
+          0.360615,
+          0.906316,
+          -0.220337
+        ],
+        [
+          -0.773379,
+          0.422601,
+          0.472539
+        ]
+      ],
+      "meta": {
+        "cut_distance_from_junction": 12.012869834899902
+      }
+    },
+    "port_junction_N0138_child_CE0002": {
+      "id": "port_junction_N0138_child_CE0002",
+      "xyz": [
+        -35.007645,
+        30.447648,
+        -107.439983
+      ],
+      "normal": [
+        -0.406928,
+        0.336182,
+        -0.849348
+      ],
+      "radius": 4.815581422006968,
+      "diameter": 9.631162844013936,
+      "kind": "junction_child_cut",
+      "label": "junction-child:junction_2children",
+      "owner_node": "N0138",
+      "owner_edge": "CE0002",
+      "frame": [
+        [
+          0.91346,
+          0.0,
+          -0.406928
+        ],
+        [
+          0.149762,
+          -0.929813,
+          0.336182
+        ],
+        [
+          -0.378367,
+          -0.368031,
+          -0.849348
+        ]
+      ],
+      "meta": {
+        "cut_distance_from_junction": 10.813765407312806
+      }
+    },
+    "port_junction_N0138_child_CE0003": {
+      "id": "port_junction_N0138_child_CE0003",
+      "xyz": [
+        -37.282726,
+        25.701002,
+        -92.764705
+      ],
+      "normal": [
+        -0.703027,
+        -0.156433,
+        0.693744
+      ],
+      "radius": 3.8208568094103095,
+      "diameter": 7.641713618820619,
+      "kind": "junction_child_cut",
+      "label": "junction-child:junction_2children",
+      "owner_node": "N0138",
+      "owner_edge": "CE0003",
+      "frame": [
+        [
+          0.711163,
+          -0.0,
+          -0.703027
+        ],
+        [
+          -0.154643,
+          0.975507,
+          -0.156433
+        ],
+        [
+          0.685808,
+          0.219968,
+          0.693744
+        ]
+      ],
+      "meta": {
+        "cut_distance_from_junction": 10.874198474529004
+      }
+    },
+    "port_junction_N0165_parent_CE0006": {
+      "id": "port_junction_N0165_parent_CE0006",
+      "xyz": [
+        -2.843998,
+        9.337363,
+        -64.903913
+      ],
+      "normal": [
+        0.266303,
+        -0.546431,
+        0.794038
+      ],
+      "radius": 8.343144631986643,
+      "diameter": 16.686289263973286,
+      "kind": "junction_parent_cut",
+      "label": "junction-parent:junction_2children",
+      "owner_node": "N0165",
+      "owner_edge": "CE0006",
+      "frame": [
+        [
+          0.963889,
+          0.0,
+          0.266303
+        ],
+        [
+          0.150968,
+          0.823785,
+          -0.546431
+        ],
+        [
+          -0.219377,
+          0.566902,
+          0.794038
+        ]
+      ],
+      "meta": {
+        "cut_distance_from_junction": 16.31484031677246
+      }
+    },
+    "port_junction_N0165_child_CE0004": {
+      "id": "port_junction_N0165_child_CE0004",
+      "xyz": [
+        2.561327,
+        24.076326,
+        -84.861174
+      ],
+      "normal": [
+        0.630981,
+        0.485619,
+        -0.605009
+      ],
+      "radius": 5.04351248210717,
+      "diameter": 10.08702496421434,
+      "kind": "junction_child_cut",
+      "label": "junction-child:junction_2children",
+      "owner_node": "N0165",
+      "owner_edge": "CE0004",
+      "frame": [
+        [
+          0.775798,
+          0.0,
+          0.630981
+        ],
+        [
+          -0.39497,
+          -0.779854,
+          0.485619
+        ],
+        [
+          0.492074,
+          -0.625961,
+          -0.605009
+        ]
+      ],
+      "meta": {
+        "cut_distance_from_junction": 16.31484031677246
+      }
+    },
+    "port_junction_N0165_child_CE0005": {
+      "id": "port_junction_N0165_child_CE0005",
+      "xyz": [
+        -14.931017,
+        22.322021,
+        -87.75
+      ],
+      "normal": [
+        -0.545487,
+        0.346183,
+        -0.763283
+      ],
+      "radius": 5.77052337248254,
+      "diameter": 11.54104674496508,
+      "kind": "junction_child_cut",
+      "label": "junction-child:junction_2children",
+      "owner_node": "N0165",
+      "owner_edge": "CE0005",
+      "frame": [
+        [
+          0.838119,
+          0.0,
+          -0.545487
+        ],
+        [
+          0.225312,
+          -0.91071,
+          0.346183
+        ],
+        [
+          -0.49678,
+          -0.413047,
+          -0.763283
+        ]
+      ],
+      "meta": {
+        "cut_distance_from_junction": 16.31484031677246
+      }
+    },
+    "port_outlet_N0101_CE0002": {
+      "id": "port_outlet_N0101_CE0002",
+      "xyz": [
+        -42.914997,
+        32.028004,
+        -120.25
+      ],
+      "normal": [
+        -0.707107,
+        -0.707107,
+        0.0
+      ],
+      "radius": 5.519623279571535,
+      "diameter": 11.03924655914307,
+      "kind": "outlet",
+      "label": "outlet:outlet",
+      "owner_node": "N0101",
+      "owner_edge": "CE0002",
+      "frame": [
+        [
+          0.707107,
+          0.0,
+          -0.707107
+        ],
+        [
+          -0.707107,
+          0.0,
+          -0.707107
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "meta": {}
+    },
+    "port_outlet_N0113_CE0000": {
+      "id": "port_outlet_N0113_CE0000",
+      "xyz": [
+        56.208004,
+        37.652004,
+        -115.25
+      ],
+      "normal": [
+        0.707105,
+        0.707109,
+        0.0
+      ],
+      "radius": 3.730646848678589,
+      "diameter": 7.461293697357178,
+      "kind": "outlet",
+      "label": "outlet:outlet",
+      "owner_node": "N0113",
+      "owner_edge": "CE0000",
+      "frame": [
+        [
+          0.707109,
+          0.0,
+          0.707105
+        ],
+        [
+          -0.707105,
+          0.0,
+          0.707109
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "meta": {}
+    },
+    "port_outlet_N0129_CE0001": {
+      "id": "port_outlet_N0129_CE0001",
+      "xyz": [
+        63.238003,
+        14.453002,
+        -107.75
+      ],
+      "normal": [
+        0.707106,
+        -0.707107,
+        0.0
+      ],
+      "radius": 4.618534564971924,
+      "diameter": 9.237069129943848,
+      "kind": "outlet",
+      "label": "outlet:outlet",
+      "owner_node": "N0129",
+      "owner_edge": "CE0001",
+      "frame": [
+        [
+          0.707107,
+          -0.0,
+          0.707106
+        ],
+        [
+          0.707106,
+          0.0,
+          -0.707107
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "meta": {}
+    },
+    "port_outlet_N0150_CE0003": {
+      "id": "port_outlet_N0150_CE0003",
+      "xyz": [
+        -47.835999,
+        22.889002,
+        -90.25
+      ],
+      "normal": [
+        -0.707106,
+        -0.707108,
+        0.0
+      ],
+      "radius": 3.7626247406005855,
+      "diameter": 7.525249481201171,
+      "kind": "outlet",
+      "label": "outlet:outlet",
+      "owner_node": "N0150",
+      "owner_edge": "CE0003",
+      "frame": [
+        [
+          0.707108,
+          0.0,
+          -0.707106
+        ],
+        [
+          -0.707106,
+          0.0,
+          -0.707108
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "meta": {}
+    }
+  }
+}

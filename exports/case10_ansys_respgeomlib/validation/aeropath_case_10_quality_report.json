@@ -1,0 +1,47 @@
+{
+  "case_id": "10",
+  "mesh": {
+    "points": 30170,
+    "cells": 59432,
+    "open_edges": 896,
+    "bounds": [
+      -51.08473623863177,
+      66.73704691980426,
+      -48.68360527170306,
+      40.77270162025363,
+      -125.76913720737485,
+      20.014888763427734
+    ]
+  },
+  "graph": {
+    "num_nodes": 8,
+    "num_edges": 7,
+    "num_roots": 1,
+    "num_outlets": 4,
+    "num_branch_nodes": 3,
+    "junction_child_count_histogram": {
+      "2": 3
+    }
+  },
+  "blocks": {
+    "num_blocks": 10,
+    "block_type_histogram": {
+      "Y2": 3,
+      "curved_pipe": 7
+    }
+  },
+  "shared_port_validation": {
+    "num_port_occurrences": 23,
+    "mean_port_position_error_mm": 3.8616453030440226e-17,
+    "max_port_position_error_mm": 8.881784197001252e-16
+  },
+  "ct_mask_surface_distance_mm": {
+    "mesh_vertices": 30170,
+    "inside_mask_fraction": 0.9497182631753397,
+    "mean_abs_distance": 1.7796916915170495,
+    "median_abs_distance": 1.59182312587551,
+    "p90_abs_distance": 3.0967075622016202,
+    "p95_abs_distance": 3.644605665563072,
+    "max_abs_distance": 8.610600524925749
+  }
+}

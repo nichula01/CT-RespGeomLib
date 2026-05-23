@@ -76,7 +76,7 @@ def build_block_world(block, pg):
         seg = build_curved_pipe_segment(
             centerline=pts,
             radii=radii,
-            n_theta=24,
+            n_theta=64,
             start_dir=start_dir,
             end_dir=end_dir,
         )

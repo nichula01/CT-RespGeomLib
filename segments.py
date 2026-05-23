@@ -597,66 +597,151 @@ def _frame_from_tangent(tangent, prev_x=None):
 
 
 def build_curved_pipe_segment(
-    centerline,
-    radii,
-    n_theta: int = 24,
+    centerline_xyz=None,
+    radii=None,
+    n_theta: int = 64,
+    cap_ends: bool = False,
+    centerline=None,
     start_dir=None,
     end_dir=None,
-) -> SegmentGeom:
+    **kwargs,
+):
     """
-    Build a curved pipe around a local centerline.
-
-    centerline: list/array of local Nx3 points.
-    radii: list/array of N radii in same units.
-    start_dir: optional local input-port direction into the segment.
-    end_dir: optional local downstream direction out of the segment.
-             The child port direction stored by RespGeomLib is -end_dir.
+    High-quality CT-derived curved pipe using a parallel-transport frame.
+    End rings remain exactly at the first/last centerline points, so
+    shared-port validation remains stable.
     """
-    centerline = np.asarray(centerline, dtype=float)
-    radii = np.asarray(radii, dtype=float).reshape(-1)
+    # Backward compatibility: older callers use centerline=...
+    if centerline_xyz is None:
+        centerline_xyz = centerline
+    if centerline_xyz is None:
+        raise ValueError("centerline_xyz or centerline must be provided")
+    if radii is None:
+        raise ValueError("radii must be provided")
 
-    if centerline.ndim != 2 or centerline.shape[1] != 3:
-        raise ValueError("centerline must have shape (N,3)")
-    if centerline.shape[0] < 2:
-        raise ValueError("centerline must contain at least 2 points")
-    if radii.shape[0] != centerline.shape[0]:
-        raise ValueError("radii length must match centerline length")
-    if np.any(radii <= 0):
-        raise ValueError("all radii must be positive")
-    if n_theta < 8:
-        raise ValueError("n_theta must be at least 8")
+    pts = np.asarray(centerline_xyz, dtype=float)
+    r = np.asarray(radii, dtype=float)
 
-    tangents = np.zeros_like(centerline)
-    tangents[0] = centerline[1] - centerline[0]
-    tangents[-1] = centerline[-1] - centerline[-2]
-    if centerline.shape[0] > 2:
-        tangents[1:-1] = centerline[2:] - centerline[:-2]
+    if pts.ndim != 2 or pts.shape[1] != 3:
+        raise ValueError("centerline_xyz must have shape (N, 3)")
+    if len(pts) < 2:
+        raise ValueError("centerline_xyz must contain at least two points")
+    if len(r) != len(pts):
+        raise ValueError("radii must have the same length as centerline_xyz")
+    if n_theta < 16:
+        raise ValueError("n_theta must be at least 16")
 
-    # Force endpoint ring planes to follow the shared-port frame directions.
-    # This is essential for CT-world block interfaces.
+    # Remove duplicate consecutive samples.
+    keep = [0]
+    for i in range(1, len(pts)):
+        if np.linalg.norm(pts[i] - pts[keep[-1]]) > 1e-8:
+            keep.append(i)
+    pts = pts[keep]
+    r = r[keep]
+
+    if len(pts) < 2:
+        raise ValueError("centerline collapsed after duplicate removal")
+
+    # Smooth tangents by central difference.
+    tangents = np.zeros_like(pts)
+    tangents[0] = pts[1] - pts[0]
+    tangents[-1] = pts[-1] - pts[-2]
+    if len(pts) > 2:
+        tangents[1:-1] = pts[2:] - pts[:-2]
+
+    tn = np.linalg.norm(tangents, axis=1)
+    tn[tn < 1e-12] = 1.0
+    tangents = tangents / tn[:, None]
+
+    # Optional endpoint direction constraints from the shared-port builder.
+    # These help endpoint rings/normals remain compatible with adjacent blocks.
     if start_dir is not None:
-        tangents[0] = np.asarray(start_dir, dtype=float)
+        sd = np.asarray(start_dir, dtype=float)
+        ns = np.linalg.norm(sd)
+        if ns > 1e-12:
+            tangents[0] = sd / ns
+
     if end_dir is not None:
-        tangents[-1] = np.asarray(end_dir, dtype=float)
+        ed = np.asarray(end_dir, dtype=float)
+        ne = np.linalg.norm(ed)
+        if ne > 1e-12:
+            tangents[-1] = ed / ne
 
-    theta = np.linspace(0.0, 2.0 * np.pi, n_theta, endpoint=False)
+    # Initial frame.
+    t0 = tangents[0]
+    candidates = [
+        np.array([1.0, 0.0, 0.0]),
+        np.array([0.0, 1.0, 0.0]),
+        np.array([0.0, 0.0, 1.0]),
+    ]
+    ref = min(candidates, key=lambda a: abs(float(np.dot(a, t0))))
 
-    rings = []
-    prev_x = None
-    for p, r, t in zip(centerline, radii, tangents):
-        x_axis, y_axis, z_axis = _frame_from_tangent(t, prev_x)
-        prev_x = x_axis
+    x0 = ref - np.dot(ref, t0) * t0
+    x0 = x0 / max(np.linalg.norm(x0), 1e-12)
+    y0 = np.cross(t0, x0)
+    y0 = y0 / max(np.linalg.norm(y0), 1e-12)
 
-        ring = []
-        for a in theta:
-            q = p + r * np.cos(a) * x_axis + r * np.sin(a) * y_axis
-            ring.append(q)
-        rings.append(np.asarray(ring))
+    xs = [x0]
+    ys = [y0]
 
-    points = np.vstack(rings)
+    # Parallel transport.
+    for i in range(1, len(pts)):
+        t_prev = tangents[i - 1]
+        t_cur = tangents[i]
+        x_prev = xs[-1]
+
+        axis = np.cross(t_prev, t_cur)
+        axis_norm = np.linalg.norm(axis)
+
+        if axis_norm < 1e-10:
+            x_cur = x_prev.copy()
+        else:
+            axis = axis / axis_norm
+            angle = np.arctan2(axis_norm, np.dot(t_prev, t_cur))
+            x_cur = (
+                x_prev * np.cos(angle)
+                + np.cross(axis, x_prev) * np.sin(angle)
+                + axis * np.dot(axis, x_prev) * (1.0 - np.cos(angle))
+            )
+
+        # Re-orthogonalize.
+        x_cur = x_cur - np.dot(x_cur, t_cur) * t_cur
+        x_norm = np.linalg.norm(x_cur)
+
+        if x_norm < 1e-10:
+            ref = min(candidates, key=lambda a: abs(float(np.dot(a, t_cur))))
+            x_cur = ref - np.dot(ref, t_cur) * t_cur
+            x_norm = np.linalg.norm(x_cur)
+
+        x_cur = x_cur / max(x_norm, 1e-12)
+        y_cur = np.cross(t_cur, x_cur)
+        y_cur = y_cur / max(np.linalg.norm(y_cur), 1e-12)
+
+        xs.append(x_cur)
+        ys.append(y_cur)
+
+    xs = np.asarray(xs)
+    ys = np.asarray(ys)
+
+    theta = np.linspace(0.0, 2.0 * np.pi, int(n_theta), endpoint=False)
+    cos_t = np.cos(theta)
+    sin_t = np.sin(theta)
+
+    points = []
+    for j in range(len(pts)):
+        rr = max(float(r[j]), 1e-4)
+        ring = (
+            pts[j][None, :]
+            + rr * cos_t[:, None] * xs[j][None, :]
+            + rr * sin_t[:, None] * ys[j][None, :]
+        )
+        points.append(ring)
+
+    points = np.vstack(points)
 
     faces = []
-    n = centerline.shape[0]
+    n = len(pts)
+
     for j in range(n - 1):
         b0 = j * n_theta
         b1 = (j + 1) * n_theta
@@ -665,25 +750,30 @@ def build_curved_pipe_segment(
             faces.append((b0 + i, b1 + i, b1 + i2))
             faces.append((b0 + i, b1 + i2, b0 + i2))
 
-    if start_dir is None:
-        start_dir = centerline[1] - centerline[0]
-    if end_dir is None:
-        end_dir = centerline[-1] - centerline[-2]
+    if cap_ends:
+        start_center_idx = len(points)
+        end_center_idx = len(points) + 1
+        points = np.vstack([points, pts[0], pts[-1]])
 
-    parent_pos = centerline[0]
-    parent_dir = unit(start_dir)
+        for i in range(n_theta):
+            i2 = (i + 1) % n_theta
+            faces.append((start_center_idx, i2, i))
 
-    child_pos = centerline[-1]
-    child_dir = -unit(end_dir)
+        last = (n - 1) * n_theta
+        for i in range(n_theta):
+            i2 = (i + 1) % n_theta
+            faces.append((end_center_idx, last + i, last + i2))
 
     ports = [
-        Port(position=parent_pos, direction=parent_dir),
-        Port(position=child_pos, direction=child_dir),
+        Port(position=pts[0].copy(), direction=tangents[0].copy()),
+        Port(position=pts[-1].copy(), direction=-tangents[-1].copy()),
     ]
 
     return SegmentGeom(
-        points=points.astype(float),
+        points=np.asarray(points, dtype=float),
         faces=np.asarray(faces, dtype=int),
         ports=ports,
         parent_port_index=0,
     )
+
+
