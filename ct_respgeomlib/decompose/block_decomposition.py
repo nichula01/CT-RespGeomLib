@@ -264,6 +264,18 @@ def build_pipe_blocks_for_edge(
                 preserve_endpoints=True,
             )
 
+        # Smooth and uniformly resample CT-derived curved-pipe centerlines.
+        # Endpoints/radii are preserved exactly so shared-port validation remains valid.
+        if block_type == "curved_pipe":
+            sub_pts, sub_radii = smooth_centerline_and_radius(
+                sub_pts,
+                sub_radii,
+                n_samples=64,
+                centerline_smoothing=0.0008,
+                radius_window=9,
+                preserve_endpoints=True,
+            )
+
         # Force exact shared-port endpoints.
         sub_pts[0] = np.asarray(p0.xyz, dtype=float)
         sub_pts[-1] = np.asarray(p1.xyz, dtype=float)
