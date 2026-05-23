@@ -128,14 +128,20 @@ def main():
     plotter.camera_position = "iso"
     plotter.show(screenshot=str(out_png))
 
-    plotter = pv.Plotter(off_screen=True)
-    plotter.add_mesh(ct_surface, color="lightgray", opacity=0.18, smooth_shading=True)
-    plotter.add_mesh(recon, color="tomato", opacity=0.95, smooth_shading=True)
-    plotter.export_html(str(out_html))
+    html_saved = False
+    try:
+        plotter = pv.Plotter(off_screen=True)
+        plotter.add_mesh(ct_surface, color="lightgray", opacity=0.18, smooth_shading=True)
+        plotter.add_mesh(recon, color="tomato", opacity=0.95, smooth_shading=True)
+        plotter.export_html(str(out_html))
+        html_saved = True
+    except Exception as e:
+        print("HTML export skipped:", repr(e))
 
     print("Saved:")
     print(" ", out_png)
-    print(" ", out_html)
+    if html_saved:
+        print(" ", out_html)
 
 
 if __name__ == "__main__":

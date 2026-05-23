@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 import json
 import numpy as np
+from ct_respgeomlib.fitting.curve_smoothing import smooth_centerline_and_radius
 
 from ct_respgeomlib.graph.airway_graph import AirwayGraph, AirwayEdge
 from ct_respgeomlib.graph.shared_ports import SharedPortGraph, SharedPort
@@ -250,6 +251,18 @@ def build_pipe_blocks_for_edge(
         block_type = "curved_pipe" if curved else "straight_pipe"
 
         sub_pts, sub_radii = slice_edge_between_arclengths(edge, s0, s1)
+
+        # Smooth and uniformly resample CT-derived curved-pipe centerlines.
+        # Endpoints/radii are preserved exactly so shared-port validation remains valid.
+        if block_type == "curved_pipe":
+            sub_pts, sub_radii = smooth_centerline_and_radius(
+                sub_pts,
+                sub_radii,
+                n_samples=64,
+                centerline_smoothing=0.0008,
+                radius_window=9,
+                preserve_endpoints=True,
+            )
 
         # Force exact shared-port endpoints.
         sub_pts[0] = np.asarray(p0.xyz, dtype=float)
