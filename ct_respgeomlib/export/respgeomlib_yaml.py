@@ -161,14 +161,57 @@ def segment_params_from_block(block: FittedBlock, pg: SharedPortGraph) -> Tuple[
     """
     bt = block.block_type
 
-    if bt in {"straight_pipe", "curved_pipe"}:
-        # For now, curved pipe is exported as pipe.
-        # Later we will add true spline-pipe support into RespGeomLib.
+    if bt == "straight_pipe":
         kind = "pipe"
         params = {
             "length": float(block.params["length"]),
             "d_in": float(block.params["d_in"]),
             "d_out": float(block.params["d_out"]),
+        }
+        return kind, params
+
+    if bt == "curved_pipe":
+        kind = "curved_pipe"
+
+        p0 = pg.ports[block.input_ports[0]]
+        p1 = pg.ports[block.output_ports[0]]
+
+        pts_w = np.asarray(block.params["centerline_xyz"], dtype=float)
+        radii = np.asarray(block.params["radii"], dtype=float)
+
+        # Force exact shared-port endpoints.
+        pts_w[0] = np.asarray(p0.xyz, dtype=float)
+        pts_w[-1] = np.asarray(p1.xyz, dtype=float)
+
+        # Local frame: +z follows the incoming connection direction.
+        start_dir_w = np.asarray(p1.xyz, dtype=float) - np.asarray(p0.xyz, dtype=float)
+        if pts_w.shape[0] > 1:
+            start_dir_w = pts_w[1] - pts_w[0]
+
+        R = stable_frame_from_z(start_dir_w)
+        pts_l = (pts_w - np.asarray(p0.xyz, dtype=float)) @ R
+
+        # Make the parent port direction exactly +z in local coordinates.
+        start_dir_l = [0.0, 0.0, 1.0]
+
+        # Output orientation controls the next block's frame.
+        if p1.kind == "junction_parent_cut" and p1.owner_node is not None:
+            center_w = np.asarray(block.params["centerline_xyz"][-1], dtype=float)
+            # Better estimate: downstream direction from output port to junction center
+            # is provided by the port normal convention through shared graph owner.
+            # Fallback uses final curve tangent below.
+            end_dir_w = pts_w[-1] - pts_w[-2]
+        else:
+            end_dir_w = pts_w[-1] - pts_w[-2]
+
+        end_dir_l = (np.asarray(end_dir_w, dtype=float) @ R).tolist()
+
+        params = {
+            "centerline": pts_l.round(6).tolist(),
+            "radii": radii.round(6).tolist(),
+            "n_theta": 24,
+            "start_dir": start_dir_l,
+            "end_dir": end_dir_l,
         }
         return kind, params
 

@@ -12,6 +12,7 @@ from segments import (
     Port,
     SegmentGeom,
     build_pipe_segment,
+    build_curved_pipe_segment,
     build_pipe_stenosis_segment,
     build_pipe_dilation_segment,
     build_y2_segment,
@@ -162,6 +163,8 @@ def build_segment_geom(spec: SegmentSpec) -> SegmentGeom:
     kind = spec.kind.lower()
     if kind == "pipe":
         return build_pipe_segment(**spec.params)
+    elif kind == "curved_pipe":
+        return build_curved_pipe_segment(**spec.params)
     elif kind == "pipe_stenosis":
         return build_pipe_stenosis_segment(**spec.params)
     elif kind == "pipe_dilation":

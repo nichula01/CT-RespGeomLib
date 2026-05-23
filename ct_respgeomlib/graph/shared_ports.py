@@ -190,7 +190,11 @@ def build_shared_port_graph(
                 SharedPort(
                     id=f"port_junction_{node.id}_parent_{parent_edge.id}",
                     xyz=p,
-                    normal=-tangent,
+                    # Use common shared-port frame direction.
+                    # For both parent and child junction cuts, the port normal
+                    # points from the anatomical junction center to the cut point.
+                    # This makes Y-junction and pipe endpoint frames consistent.
+                    normal=p - np.asarray(node.xyz, dtype=float),
                     radius=r,
                     kind="junction_parent_cut",
                     label=f"junction-parent:{node.label or node.id}",
@@ -208,7 +212,9 @@ def build_shared_port_graph(
                 SharedPort(
                     id=f"port_junction_{node.id}_child_{child_edge.id}",
                     xyz=p,
-                    normal=tangent,
+                    # Use chord direction from junction center to child cut point
+                    # so the Y-block and curved pipe share the same interface plane.
+                    normal=p - np.asarray(node.xyz, dtype=float),
                     radius=r,
                     kind="junction_child_cut",
                     label=f"junction-child:{node.label or node.id}",

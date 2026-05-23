@@ -575,3 +575,115 @@ if __name__ == "__main__":
         phi3_deg=240.0,
     )
     print("Y3:", y3.points.shape, y3.faces.shape, "ports:", len(y3.ports))
+
+def _frame_from_tangent(tangent, prev_x=None):
+    tangent = unit(np.asarray(tangent, dtype=float))
+    if prev_x is None:
+        ref = np.array([1.0, 0.0, 0.0])
+        if abs(float(np.dot(ref, tangent))) > 0.95:
+            ref = np.array([0.0, 1.0, 0.0])
+        x = ref - np.dot(ref, tangent) * tangent
+    else:
+        x = prev_x - np.dot(prev_x, tangent) * tangent
+        if np.linalg.norm(x) < 1e-8:
+            ref = np.array([1.0, 0.0, 0.0])
+            if abs(float(np.dot(ref, tangent))) > 0.95:
+                ref = np.array([0.0, 1.0, 0.0])
+            x = ref - np.dot(ref, tangent) * tangent
+
+    x = unit(x)
+    y = unit(np.cross(tangent, x))
+    return x, y, tangent
+
+
+def build_curved_pipe_segment(
+    centerline,
+    radii,
+    n_theta: int = 24,
+    start_dir=None,
+    end_dir=None,
+) -> SegmentGeom:
+    """
+    Build a curved pipe around a local centerline.
+
+    centerline: list/array of local Nx3 points.
+    radii: list/array of N radii in same units.
+    start_dir: optional local input-port direction into the segment.
+    end_dir: optional local downstream direction out of the segment.
+             The child port direction stored by RespGeomLib is -end_dir.
+    """
+    centerline = np.asarray(centerline, dtype=float)
+    radii = np.asarray(radii, dtype=float).reshape(-1)
+
+    if centerline.ndim != 2 or centerline.shape[1] != 3:
+        raise ValueError("centerline must have shape (N,3)")
+    if centerline.shape[0] < 2:
+        raise ValueError("centerline must contain at least 2 points")
+    if radii.shape[0] != centerline.shape[0]:
+        raise ValueError("radii length must match centerline length")
+    if np.any(radii <= 0):
+        raise ValueError("all radii must be positive")
+    if n_theta < 8:
+        raise ValueError("n_theta must be at least 8")
+
+    tangents = np.zeros_like(centerline)
+    tangents[0] = centerline[1] - centerline[0]
+    tangents[-1] = centerline[-1] - centerline[-2]
+    if centerline.shape[0] > 2:
+        tangents[1:-1] = centerline[2:] - centerline[:-2]
+
+    # Force endpoint ring planes to follow the shared-port frame directions.
+    # This is essential for CT-world block interfaces.
+    if start_dir is not None:
+        tangents[0] = np.asarray(start_dir, dtype=float)
+    if end_dir is not None:
+        tangents[-1] = np.asarray(end_dir, dtype=float)
+
+    theta = np.linspace(0.0, 2.0 * np.pi, n_theta, endpoint=False)
+
+    rings = []
+    prev_x = None
+    for p, r, t in zip(centerline, radii, tangents):
+        x_axis, y_axis, z_axis = _frame_from_tangent(t, prev_x)
+        prev_x = x_axis
+
+        ring = []
+        for a in theta:
+            q = p + r * np.cos(a) * x_axis + r * np.sin(a) * y_axis
+            ring.append(q)
+        rings.append(np.asarray(ring))
+
+    points = np.vstack(rings)
+
+    faces = []
+    n = centerline.shape[0]
+    for j in range(n - 1):
+        b0 = j * n_theta
+        b1 = (j + 1) * n_theta
+        for i in range(n_theta):
+            i2 = (i + 1) % n_theta
+            faces.append((b0 + i, b1 + i, b1 + i2))
+            faces.append((b0 + i, b1 + i2, b0 + i2))
+
+    if start_dir is None:
+        start_dir = centerline[1] - centerline[0]
+    if end_dir is None:
+        end_dir = centerline[-1] - centerline[-2]
+
+    parent_pos = centerline[0]
+    parent_dir = unit(start_dir)
+
+    child_pos = centerline[-1]
+    child_dir = -unit(end_dir)
+
+    ports = [
+        Port(position=parent_pos, direction=parent_dir),
+        Port(position=child_pos, direction=child_dir),
+    ]
+
+    return SegmentGeom(
+        points=points.astype(float),
+        faces=np.asarray(faces, dtype=int),
+        ports=ports,
+        parent_port_index=0,
+    )

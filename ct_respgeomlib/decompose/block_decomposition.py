@@ -95,6 +95,53 @@ def point_arc_length_on_edge(edge: AirwayEdge, point: np.ndarray) -> float:
     return best_s
 
 
+
+def slice_edge_between_arclengths(edge: AirwayEdge, s0: float, s1: float):
+    """
+    Return centerline/radius samples between two arclength positions.
+    Includes interpolated endpoints.
+    """
+    pts = np.asarray(edge.centerline, dtype=float)
+    radii = np.asarray(edge.radii, dtype=float)
+
+    seg = np.diff(pts, axis=0)
+    seg_len = np.linalg.norm(seg, axis=1)
+    cum = np.concatenate([[0.0], np.cumsum(seg_len)])
+
+    s0 = float(np.clip(s0, 0.0, cum[-1]))
+    s1 = float(np.clip(s1, 0.0, cum[-1]))
+
+    if s1 < s0:
+        s0, s1 = s1, s0
+
+    def interp(s):
+        idx = int(np.searchsorted(cum, s, side="right") - 1)
+        idx = max(0, min(idx, len(seg_len) - 1))
+        L = seg_len[idx]
+        t = 0.0 if L <= 1e-12 else (s - cum[idx]) / L
+        q = (1.0 - t) * pts[idx] + t * pts[idx + 1]
+        r = (1.0 - t) * radii[idx] + t * radii[idx + 1]
+        return q, float(r)
+
+    out_pts = []
+    out_r = []
+
+    q0, r0 = interp(s0)
+    out_pts.append(q0)
+    out_r.append(r0)
+
+    for i in range(1, len(cum) - 1):
+        if s0 < cum[i] < s1:
+            out_pts.append(pts[i])
+            out_r.append(float(radii[i]))
+
+    q1, r1 = interp(s1)
+    out_pts.append(q1)
+    out_r.append(r1)
+
+    return np.asarray(out_pts, dtype=float), np.asarray(out_r, dtype=float)
+
+
 def edge_is_curved(
     edge: AirwayEdge,
     length_ratio_threshold: float = 1.03,
@@ -168,6 +215,7 @@ def build_pipe_blocks_for_edge(
 ) -> List[FittedBlock]:
     """
     Build pipe/curved-pipe blocks between consecutive ports on one CT edge.
+    Stores the local CT-derived centerline/radius profile for curved-pipe export.
     """
     ports = ports_on_edge(port_graph, edge.id)
 
@@ -178,6 +226,13 @@ def build_pipe_blocks_for_edge(
         ports,
         key=lambda p: point_arc_length_on_edge(edge, p.xyz),
     )
+
+    # Safety for real CT-derived graphs:
+    # if this edge has a true inlet port, force it to be first.
+    inlet_indices = [i for i, p in enumerate(ports_sorted) if p.kind == "inlet"]
+    if inlet_indices and inlet_indices[0] != 0:
+        i0 = inlet_indices[0]
+        ports_sorted = [ports_sorted[i0]] + ports_sorted[:i0] + ports_sorted[i0 + 1:]
 
     blocks = []
     curved, curvature_meta = edge_is_curved(edge)
@@ -193,6 +248,14 @@ def build_pipe_blocks_for_edge(
             continue
 
         block_type = "curved_pipe" if curved else "straight_pipe"
+
+        sub_pts, sub_radii = slice_edge_between_arclengths(edge, s0, s1)
+
+        # Force exact shared-port endpoints.
+        sub_pts[0] = np.asarray(p0.xyz, dtype=float)
+        sub_pts[-1] = np.asarray(p1.xyz, dtype=float)
+        sub_radii[0] = float(p0.radius)
+        sub_radii[-1] = float(p1.radius)
 
         block = FittedBlock(
             id=f"block_{block_type}_{edge.id}_{i}",
@@ -210,6 +273,8 @@ def build_pipe_blocks_for_edge(
                 "radius_out": float(p1.radius),
                 "arc_length_start": float(s0),
                 "arc_length_end": float(s1),
+                "centerline_xyz": sub_pts.round(6).tolist(),
+                "radii": sub_radii.round(6).tolist(),
             },
             meta={
                 "edge_total_length": float(edge.length),
