@@ -1,0 +1,12 @@
+data_root: /datasets/CT_RespGeomLib
+
+atm22:
+  raw_root: /datasets/CT_RespGeomLib/raw/ATM22
+  train_batch1: /datasets/CT_RespGeomLib/raw/ATM22/TrainBatch1
+  train_batch1_caseinfo: /datasets/CT_RespGeomLib/raw/ATM22/archives/TrainBatch1_CaseInfo.csv
+
+aeropath:
+  raw_root: /datasets/CT_RespGeomLib/raw/AeroPath
+
+processed_root: /datasets/CT_RespGeomLib/processed
+manifest_root: /datasets/CT_RespGeomLib/manifests
