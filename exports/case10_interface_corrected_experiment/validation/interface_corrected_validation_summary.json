@@ -1,0 +1,479 @@
+{
+  "case_id": "10",
+  "mode": "interface_corrected_experiment",
+  "cut_radius_factor": 2.0,
+  "graph": {
+    "num_nodes": 8,
+    "num_edges": 7,
+    "num_roots": 1,
+    "num_outlets": 4,
+    "num_branch_nodes": 3,
+    "junction_child_count_histogram": {
+      "2": 3
+    }
+  },
+  "shared_ports": 14,
+  "blocks": {
+    "num_blocks": 10,
+    "block_type_histogram": {
+      "Y2": 3,
+      "curved_pipe": 7
+    }
+  },
+  "semantic_mesh": {
+    "points": 122772,
+    "cells": 244188,
+    "open_edges": 1344,
+    "connected_components": 10,
+    "expected_open_port_loops": null,
+    "detected_open_boundary_loops": 14,
+    "boundary_loops": [
+      {
+        "region_id": 0,
+        "edge_cells": 96,
+        "points": 96,
+        "centroid": [
+          -2.8439977169036847,
+          9.337363047301967,
+          -64.90391290412066
+        ],
+        "mean_radius": 8.343144631986645
+      },
+      {
+        "region_id": 1,
+        "edge_cells": 96,
+        "points": 96,
+        "centroid": [
+          -4.249997615814208,
+          -43.192996978759766,
+          12.250000000000005
+        ],
+        "mean_radius": 7.764888763427734
+      },
+      {
+        "region_id": 2,
+        "edge_cells": 96,
+        "points": 96,
+        "centroid": [
+          -22.7962667214293,
+          24.998003005981445,
+          -94.47700762548605
+        ],
+        "mean_radius": 4.610744104390773
+      },
+      {
+        "region_id": 3,
+        "edge_cells": 96,
+        "points": 96,
+        "centroid": [
+          -14.931016874947801,
+          22.32202125280578,
+          -87.74999999999999
+        ],
+        "mean_radius": 5.77052337248254
+      },
+      {
+        "region_id": 4,
+        "edge_cells": 96,
+        "points": 96,
+        "centroid": [
+          37.241504300983145,
+          28.513002395629893,
+          -105.25000000000001
+        ],
+        "mean_radius": 5.246041379650978
+      },
+      {
+        "region_id": 5,
+        "edge_cells": 96,
+        "points": 96,
+        "centroid": [
+          2.561326538875558,
+          24.076326463593347,
+          -84.86117390586564
+        ],
+        "mean_radius": 5.043512482107169
+      },
+      {
+        "region_id": 6,
+        "edge_cells": 96,
+        "points": 96,
+        "centroid": [
+          -47.83599853515625,
+          22.889001846313477,
+          -90.25000000000004
+        ],
+        "mean_radius": 3.762624740600586
+      },
+      {
+        "region_id": 7,
+        "edge_cells": 96,
+        "points": 96,
+        "centroid": [
+          -37.28272639757074,
+          25.70100212097168,
+          -92.76470512865272
+        ],
+        "mean_radius": 3.82085680941031
+      },
+      {
+        "region_id": 8,
+        "edge_cells": 96,
+        "points": 96,
+        "centroid": [
+          -42.91499710083008,
+          32.02800369262695,
+          -120.25
+        ],
+        "mean_radius": 5.519623279571536
+      },
+      {
+        "region_id": 9,
+        "edge_cells": 96,
+        "points": 96,
+        "centroid": [
+          -35.00764486632224,
+          30.44764825382559,
+          -107.43998290608431
+        ],
+        "mean_radius": 4.815581422006968
+      },
+      {
+        "region_id": 10,
+        "edge_cells": 96,
+        "points": 96,
+        "centroid": [
+          63.23800277709961,
+          14.453001976013176,
+          -107.75
+        ],
+        "mean_radius": 4.618534564971925
+      },
+      {
+        "region_id": 11,
+        "edge_cells": 96,
+        "points": 96,
+        "centroid": [
+          52.87773310331463,
+          22.186002731323253,
+          -109.0
+        ],
+        "mean_radius": 5.0
+      },
+      {
+        "region_id": 12,
+        "edge_cells": 96,
+        "points": 96,
+        "centroid": [
+          56.20800399780273,
+          37.65200424194337,
+          -115.25
+        ],
+        "mean_radius": 3.7306468486785893
+      },
+      {
+        "region_id": 13,
+        "edge_cells": 96,
+        "points": 96,
+        "centroid": [
+          50.51776148782853,
+          32.028003692626946,
+          -111.38221542665327
+        ],
+        "mean_radius": 4.40975339618003
+      }
+    ],
+    "non_manifold_edge_count": 0,
+    "triangle_area": {
+      "min": 2.2705534458418753e-06,
+      "mean": 0.05680723634051258,
+      "max": 3.6509794926730326
+    },
+    "edge_length": {
+      "min": 0.0001180570228520857,
+      "mean": 0.37222677798530956,
+      "max": 14.370359080946919
+    },
+    "aspect_ratio_edge_ratio": {
+      "min": 1.0153168228322385,
+      "mean": 4.549729186992742,
+      "max": 2847.441786715442
+    },
+    "bounds": [
+      -50.49543067574564,
+      66.50379812157692,
+      -48.68360527170306,
+      40.31719897010999,
+      -125.76865957868974,
+      20.014888763427734
+    ]
+  },
+  "corrected_mesh": {
+    "points": 261194,
+    "cells": 521326,
+    "open_edges": 1110,
+    "connected_components": 1,
+    "expected_open_port_loops": 5,
+    "detected_open_boundary_loops": 5,
+    "boundary_loops": [
+      {
+        "region_id": 0,
+        "edge_cells": 356,
+        "points": 356,
+        "centroid": [
+          -4.962364259845671,
+          -42.480617598201455,
+          10.846163920807035
+        ],
+        "mean_radius": 8.904877061060791
+      },
+      {
+        "region_id": 1,
+        "edge_cells": 286,
+        "points": 286,
+        "centroid": [
+          -42.365583873295286,
+          31.47858973816558,
+          -118.63191087095888
+        ],
+        "mean_radius": 6.671462381484877
+      },
+      {
+        "region_id": 2,
+        "edge_cells": 174,
+        "points": 174,
+        "centroid": [
+          63.235748707563026,
+          14.450747917438376,
+          -107.9312304792733
+        ],
+        "mean_radius": 4.777140216482279
+      },
+      {
+        "region_id": 3,
+        "edge_cells": 148,
+        "points": 148,
+        "centroid": [
+          -47.7776703447909,
+          22.83067393947292,
+          -90.41912192267341
+        ],
+        "mean_radius": 3.9663378525939654
+      },
+      {
+        "region_id": 4,
+        "edge_cells": 146,
+        "points": 146,
+        "centroid": [
+          56.337138763845786,
+          37.52287010297383,
+          -115.3824179662417
+        ],
+        "mean_radius": 4.156132690529612
+      }
+    ],
+    "non_manifold_edge_count": 0,
+    "triangle_area": {
+      "min": 0.0,
+      "mean": 0.021029424809500815,
+      "max": 0.2529717327039565
+    },
+    "edge_length": {
+      "min": 0.025216468741867525,
+      "mean": 0.22676036103842506,
+      "max": 1.7531369295616606
+    },
+    "aspect_ratio_edge_ratio": {
+      "min": 1.0003904715485894,
+      "mean": 1.4890829498599176,
+      "max": 50.619053236460346
+    },
+    "bounds": [
+      -50.49600601196289,
+      66.54790496826172,
+      -48.68341827392578,
+      40.3165397644043,
+      -125.76793670654297,
+      20.014894485473633
+    ]
+  },
+  "shared_port_validation": {
+    "num_expected_shared_ports": 14,
+    "num_checked_occurrences": 23,
+    "mean_position_error": 3.8616453030440226e-17,
+    "max_position_error": 8.881784197001252e-16,
+    "mean_interface_dot": -0.9999999999999994,
+    "max_interface_dot": -0.9999999999999982,
+    "num_failures": 0,
+    "failures": []
+  },
+  "boundary_ports": {
+    "expected_external_open_port_loops": 5,
+    "num_boundary_ports": 5,
+    "ports": [
+      {
+        "port_id": "port_inlet_N0199_CE0006",
+        "kind": "inlet",
+        "x": -4.249997615814209,
+        "y": -43.192996978759766,
+        "z": 12.25,
+        "nx": -0.7071071409037829,
+        "ny": -0.7071064214691292,
+        "nz": -0.0,
+        "radius": 7.764888763427734,
+        "diameter": 15.529777526855469,
+        "ansys_named_selection": "inlet"
+      },
+      {
+        "port_id": "port_outlet_N0101_CE0002",
+        "kind": "outlet",
+        "x": -42.914997100830085,
+        "y": 32.02800369262695,
+        "z": -120.25,
+        "nx": -0.7071067811865476,
+        "ny": -0.7071067811865476,
+        "nz": 0.0,
+        "radius": 5.519623279571535,
+        "diameter": 11.03924655914307,
+        "ansys_named_selection": "outlet_01"
+      },
+      {
+        "port_id": "port_outlet_N0113_CE0000",
+        "kind": "outlet",
+        "x": 56.208003997802734,
+        "y": 37.65200424194336,
+        "z": -115.25,
+        "nx": 0.7071048626957643,
+        "ny": 0.7071086996721256,
+        "nz": 0.0,
+        "radius": 3.730646848678589,
+        "diameter": 7.461293697357178,
+        "ansys_named_selection": "outlet_02"
+      },
+      {
+        "port_id": "port_outlet_N0129_CE0001",
+        "kind": "outlet",
+        "x": 63.23800277709961,
+        "y": 14.453001976013182,
+        "z": -107.75,
+        "nx": 0.7071063015633637,
+        "ny": -0.707107260809406,
+        "nz": 0.0,
+        "radius": 4.618534564971924,
+        "diameter": 9.237069129943848,
+        "ansys_named_selection": "outlet_03"
+      },
+      {
+        "port_id": "port_outlet_N0150_CE0003",
+        "kind": "outlet",
+        "x": -47.83599853515625,
+        "y": 22.889001846313473,
+        "z": -90.25,
+        "nx": -0.7071058219405053,
+        "ny": -0.7071077404312885,
+        "nz": 0.0,
+        "radius": 3.7626247406005855,
+        "diameter": 7.525249481201171,
+        "ansys_named_selection": "outlet_04"
+      }
+    ]
+  },
+  "ct_mask_agreement": {
+    "semantic_mesh": {
+      "mesh_vertices": 122772,
+      "inside_mask_fraction": 0.9465920568207735,
+      "mean_abs_distance": 1.6542410005743575,
+      "median_abs_distance": 1.5363825920599794,
+      "p90_abs_distance": 2.78190994590399,
+      "p95_abs_distance": 3.1943653428536996,
+      "max_abs_distance": 8.610824416110098
+    },
+    "corrected_mesh": {
+      "mesh_vertices": 261194,
+      "inside_mask_fraction": 0.928084106066755,
+      "mean_abs_distance": 1.746294520310253,
+      "median_abs_distance": 1.6676347682105068,
+      "p90_abs_distance": 2.852670888917216,
+      "p95_abs_distance": 3.3469813633510053,
+      "max_abs_distance": 5.602689552828825
+    }
+  },
+  "visual_smoothness": {
+    "per_block": [
+      {
+        "block_id": "block_curved_pipe_CE0000_0",
+        "samples_raw": 11,
+        "samples_smooth": 128,
+        "radius_roughness_before": 0.507667525366096,
+        "radius_roughness_after": 0.0014401599827779618,
+        "centerline_roughness_before": 1.119372915217497,
+        "centerline_roughness_after": 0.0038347587762094172
+      },
+      {
+        "block_id": "block_curved_pipe_CE0001_0",
+        "samples_raw": 16,
+        "samples_smooth": 128,
+        "radius_roughness_before": 0.234341910615561,
+        "radius_roughness_after": 0.0018385879396940318,
+        "centerline_roughness_before": 0.6875728342559312,
+        "centerline_roughness_after": 0.0053750071401624765
+      },
+      {
+        "block_id": "block_curved_pipe_CE0002_0",
+        "samples_raw": 13,
+        "samples_smooth": 128,
+        "radius_roughness_before": 0.5326524570629787,
+        "radius_roughness_after": 0.001958068059885674,
+        "centerline_roughness_before": 0.8092540221342834,
+        "centerline_roughness_after": 0.005596274300397222
+      },
+      {
+        "block_id": "block_curved_pipe_CE0003_0",
+        "samples_raw": 17,
+        "samples_smooth": 128,
+        "radius_roughness_before": 0.4197395181807398,
+        "radius_roughness_after": 0.00046452361629634246,
+        "centerline_roughness_before": 1.4593230771292494,
+        "centerline_roughness_after": 0.005424192071388928
+      },
+      {
+        "block_id": "block_curved_pipe_CE0004_0",
+        "samples_raw": 52,
+        "samples_smooth": 256,
+        "radius_roughness_before": 0.4265390301614077,
+        "radius_roughness_after": 0.0011095566566914651,
+        "centerline_roughness_before": 1.1849789558697532,
+        "centerline_roughness_after": 0.00525266544886585
+      },
+      {
+        "block_id": "block_curved_pipe_CE0005_0",
+        "samples_raw": 13,
+        "samples_smooth": 128,
+        "radius_roughness_before": 0.37159793611199,
+        "radius_roughness_after": 0.0010918837128118628,
+        "centerline_roughness_before": 1.145590678933424,
+        "centerline_roughness_after": 0.004633044652421468
+      },
+      {
+        "block_id": "block_curved_pipe_CE0006_0",
+        "samples_raw": 82,
+        "samples_smooth": 320,
+        "radius_roughness_before": 0.49213908305795306,
+        "radius_roughness_after": 0.0007345586711010417,
+        "centerline_roughness_before": 1.0593291313559645,
+        "centerline_roughness_after": 0.008298335739419021
+      }
+    ],
+    "method": "parametric primitive smoothing + parallel-transport tubes; smooth-min implicit fusion; Loop subdivision + phi=0 projection; Taubin tangent smoothing + phi=0 reprojection (interface-aware, boundary-preserving); external loop planarisation."
+  },
+  "implicit_field": {
+    "spacing_mm": 0.5,
+    "blend_mm": 1.35,
+    "refine_subdivisions": 1,
+    "refine_projection_iters": 3,
+    "taubin_rounds": 2,
+    "taubin_iter": 24,
+    "taubin_pass_band": 0.1,
+    "taubin_project_iters": 2
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "graph": {
+    "num_nodes": 8,
+    "num_edges": 7,
+    "num_roots": 1,
+    "num_outlets": 4,
+    "num_branch_nodes": 3,
+    "junction_child_count_histogram": {
+      "2": 3
+    }
+  },
+  "shared_ports": {
+    "num_ports": 14,
+    "by_kind": {
+      "inlet": 1,
+      "junction_child_cut": 6,
+      "junction_parent_cut": 3,
+      "outlet": 4
+    }
+  },
+  "blocks": {
+    "num_blocks": 10,
+    "block_type_histogram": {
+      "Y2": 3,
+      "curved_pipe": 7
+    }
+  }
+}

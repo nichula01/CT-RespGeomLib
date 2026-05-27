@@ -1,0 +1,10 @@
+{
+  "num_nodes": 8,
+  "num_edges": 7,
+  "num_roots": 1,
+  "num_outlets": 4,
+  "num_branch_nodes": 3,
+  "junction_child_count_histogram": {
+    "2": 3
+  }
+}
